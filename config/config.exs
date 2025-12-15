@@ -16,6 +16,10 @@ config :binance,
 config :logger,
   level: :info
 
+# Web server configuration
+config :web,
+  port: 4000
+
 # Sample configuration:
 #
 #     config :logger, :console,
