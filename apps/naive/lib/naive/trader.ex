@@ -18,15 +18,8 @@ defmodule Naive.Trader do
     GenServer.start_link(__MODULE__, state)
   end
 
-  def init(%{} = args) do
-    tick_size = fetch_tick_size(args.symbol)
-
-    {:ok,
-     %State{
-       symbol: args.symbol,
-       profit_interval: args.profit_interval,
-       tick_size: tick_size
-     }}
+  def init(%State{} = state) do
+    {:ok, state}
   end
 
   # No order state

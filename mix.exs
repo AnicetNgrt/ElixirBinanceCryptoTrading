@@ -16,6 +16,12 @@ defmodule Hedgehog.MixProject do
   #
   # Run "mix help deps" for examples and options.
   defp deps do
-    []
+    [
+      # Override old dependencies to get OTP 28 compatibility
+      {:hackney, "~> 1.25", override: true},
+      {:ssl_verify_fun, "~> 1.1.7", override: true},
+      {:certifi, "~> 2.14", override: true},
+      {:parse_trans, "~> 3.4", override: true}
+    ]
   end
 end
